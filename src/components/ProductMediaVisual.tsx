@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { isSafeMediaUrl } from '../utils/catalogEngine';
 
 interface ProductMediaVisualProps {
@@ -157,6 +157,12 @@ export function ProductMediaVisual({
   loading = 'lazy',
 }: ProductMediaVisualProps) {
   const [failed, setFailed] = useState(false);
+  const [useContain, setUseContain] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+    setUseContain(false);
+  }, [src]);
 
   const isPreset = !src || src.startsWith('preset://') || !isSafeMediaUrl(src);
   const resolvedPreset = visualPreset || (src?.startsWith('preset://') ? src.replace('preset://', '') : undefined);
@@ -174,14 +180,24 @@ export function ProductMediaVisual({
   }
 
   return (
-    <div className={`relative aspect-[4/3] w-full overflow-hidden bg-[#f1f4f8] ${className}`}>
+    <div className={`relative aspect-[4/3] w-full overflow-hidden bg-[#f5f7fa] ${className}`}>
       <img
         src={src}
         alt={alt}
         loading={loading}
         referrerPolicy="no-referrer"
+        onLoad={(e) => {
+          const img = e.currentTarget;
+          const isPortrait = img.naturalHeight > img.naturalWidth * 1.02;
+          const isCutoutPng = /\.png(\?|$)/i.test(src || '') && img.naturalWidth < 700;
+          if (isPortrait || isCutoutPng) {
+            setUseContain(true);
+          }
+        }}
         onError={() => setFailed(true)}
-        className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+        className={`h-full w-full transition-transform duration-300 ease-out group-hover:scale-[1.02] ${
+          useContain ? 'object-contain p-4' : 'object-cover'
+        }`}
       />
     </div>
   );

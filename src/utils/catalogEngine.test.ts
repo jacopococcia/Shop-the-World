@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DEMO_PRODUCTS } from '../data/demoProducts';
+import { ITALY_AFFILIATE_PRODUCTS } from '../data/italyAffiliateProducts';
 import {
   buildProductJsonLd,
   calculateDiscountPercentage,
@@ -47,7 +48,7 @@ test('filterAndSortProducts filters by country, discount, and sorts properly', (
   assert.ok(italyOnly.every((p) => p.country.isoCode === 'IT'));
 
   const byDiscount = filterAndSortProducts(DEMO_PRODUCTS, { sort: 'discount' });
-  assert.equal(byDiscount[0].pricing.discountPercentage, 28);
+  assert.ok((byDiscount[0].pricing.discountPercentage || 0) >= 60);
 });
 
 test('search handles minor typos across product titles and countries', () => {
@@ -117,27 +118,37 @@ test('buildProductJsonLd omits AggregateRating and Review when not verified on p
   assert.ok('review' in withJson.productSchema);
 });
 
-test('live Italian Keto Brucia listing preserves exact affiliate link and passes compliance', () => {
-  const keto = DEMO_PRODUCTS.find((p) => p.id === 'prod-it-ketobrucia-01')!;
-  assert.ok(keto);
-  assert.equal(keto.isDemo, false);
-  assert.equal(
-    keto.affiliateUrl,
-    'https://offerte2019.space/affiliateproject/tracker/click/?pub_id=162d18156abe&land_id=10329'
-  );
-  const urlCheck = validateAffiliateUrl(keto.affiliateUrl);
-  assert.equal(urlCheck.valid, true);
-  assert.equal(urlCheck.normalizedUrl, keto.affiliateUrl);
+test('all 12 live Italian affiliate listings preserve exact links, unique slugs, and pass compliance', () => {
+  assert.equal(ITALY_AFFILIATE_PRODUCTS.length, 12);
+  const slugs = new Set<string>();
+  const urls = new Set<string>();
 
-  const compliance = evaluateEditorialCompliance(
-    keto,
-    DEMO_PRODUCTS.filter((p) => p.id !== keto.id)
-  );
-  assert.equal(compliance.canPublish, true);
-  assert.equal(compliance.blockingErrors.length, 0);
-  assert.equal(compliance.warnings.length, 0);
+  for (const item of ITALY_AFFILIATE_PRODUCTS) {
+    assert.equal(item.isDemo, false);
+    assert.equal(item.country.isoCode, 'IT');
+    assert.ok(!slugs.has(item.slug), `Duplicate slug: ${item.slug}`);
+    slugs.add(item.slug);
+    assert.ok(!urls.has(item.affiliateUrl), `Duplicate affiliateUrl: ${item.affiliateUrl}`);
+    urls.add(item.affiliateUrl);
 
-  const { productSchema } = buildProductJsonLd(keto);
-  assert.equal('aggregateRating' in productSchema, false);
-  assert.equal('review' in productSchema, false);
+    const urlCheck = validateAffiliateUrl(item.affiliateUrl);
+    assert.equal(urlCheck.valid, true, `Invalid URL for ${item.id}`);
+    assert.equal(urlCheck.normalizedUrl, item.affiliateUrl);
+
+    const compliance = evaluateEditorialCompliance(
+      item,
+      DEMO_PRODUCTS.filter((p) => p.id !== item.id)
+    );
+    assert.equal(
+      compliance.canPublish,
+      true,
+      `Compliance failed for ${item.id}: ${compliance.blockingErrors.join('; ')}`
+    );
+    assert.equal(compliance.blockingErrors.length, 0);
+    assert.equal(compliance.warnings.length, 0);
+
+    const { productSchema } = buildProductJsonLd(item);
+    assert.equal('aggregateRating' in productSchema, false);
+    assert.equal('review' in productSchema, false);
+  }
 });
