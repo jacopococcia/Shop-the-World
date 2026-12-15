@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronRight, ExternalLink, Info, ShieldCheck, Star } from 'lucide-react';
 import { ProductPricing, ProductRating } from '../types/catalog';
 import { calculateDiscountPercentage, formatOriginalPrice } from '../utils/catalogEngine';
+import { CountryFlag } from './CountryFlag';
 
 export function CountryBadge({
   name,
@@ -15,6 +16,7 @@ export function CountryBadge({
 }) {
   return (
     <span className={`inline-flex items-center gap-1.5 text-xs text-[#5a6876] ${className}`}>
+      <CountryFlag isoCode={isoCode} />
       <span className="font-mono-tabular font-semibold tracking-wider text-[#12304a]">
         {isoCode}
       </span>

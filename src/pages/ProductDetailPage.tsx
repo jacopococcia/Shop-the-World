@@ -26,6 +26,7 @@ import {
   PriceDisplay,
   RatingDisplay,
 } from '../components/CatalogPrimitives';
+import { CountryFlag } from '../components/CountryFlag';
 import {
   ProductGallery,
   ProductSpecifications,
@@ -405,8 +406,11 @@ export function ProductDetailPage() {
             <dl className="mt-4 space-y-3 text-xs">
               <div className="flex justify-between gap-2 border-b border-[#eef2f6] pb-2.5">
                 <dt className="text-[#5a6876]">Offer country</dt>
-                <dd className="font-medium text-[#17202a]">
-                  {product.country.name} ({product.country.isoCode})
+                <dd className="inline-flex items-center gap-1.5 font-medium text-[#17202a]">
+                  <CountryFlag isoCode={product.country.isoCode} />
+                  <span>
+                    {product.country.name} ({product.country.isoCode})
+                  </span>
                 </dd>
               </div>
               <div className="flex justify-between gap-2 border-b border-[#eef2f6] pb-2.5">
