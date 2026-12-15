@@ -1,0 +1,135 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "An editorial affiliate retail product listing associated with a European country and category.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 160, "pattern": "^[a-z0-9\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 240 },
+        "originalTitle": { "type": "string", "maxLength": 240 },
+        "sourceLanguage": { "type": "string", "minLength": 2, "maxLength": 12 },
+        "country": { "type": "object" },
+        "category": { "type": "object" },
+        "subcategory": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 12000 },
+        "shortDescription": { "type": "string", "maxLength": 400 },
+        "editorialSections": { "type": "object" },
+        "benefits": { "type": "array" },
+        "features": { "type": "array" },
+        "specifications": { "type": "object" },
+        "images": { "type": "array" },
+        "videos": { "type": "array" },
+        "pricing": { "type": "object" },
+        "retailer": { "type": "object" },
+        "affiliateUrl": { "type": "string", "minLength": 8, "maxLength": 2000 },
+        "canonicalSourceUrl": { "type": "string", "maxLength": 2000 },
+        "rating": { "type": "object" },
+        "reviews": { "type": "array" },
+        "availability": { "type": "string", "maxLength": 80 },
+        "shippingInformation": { "type": "string", "maxLength": 500 },
+        "returnInformation": { "type": "string", "maxLength": 500 },
+        "tags": { "type": "array" },
+        "isFeatured": { "type": "boolean" },
+        "isNew": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "priceUpdatedAt": { "type": "string", "maxLength": 64 },
+        "dataSourceNote": { "type": "string", "maxLength": 300 },
+        "affiliateDisclosureConfirmed": { "type": "boolean" },
+        "seo": { "type": "object" },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "needs_review", "approved", "published", "archived"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slug", "title", "country", "category", "images", "pricing", "retailer", "affiliateUrl", "status", "createdAt", "updatedAt"]
+    },
+    "Country": {
+      "title": "Country",
+      "description": "European country classification with ISO code, local name, currency, and unique SEO copy.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "localName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "isoCode": { "type": "string", "minLength": 2, "maxLength": 2, "pattern": "^[A-Z]{2}$" },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+        "introText": { "type": "string", "maxLength": 1500 },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 300 },
+        "isActive": { "type": "boolean" },
+        "displayOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "localName", "isoCode", "slug", "currency", "isActive", "displayOrder", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Editable retail product category.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 500 },
+        "displayOrder": { "type": "number" },
+        "isVisible": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "displayOrder", "isVisible", "createdAt", "updatedAt"]
+    },
+    "AffiliateClickEvent": {
+      "title": "AffiliateClickEvent",
+      "description": "Privacy-respecting outbound affiliate click telemetry without PII.",
+      "type": "object",
+      "properties": {
+        "event": { "type": "string", "enum": ["affiliate_click"] },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productSlug": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "country": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "retailer": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "destinationDomain": { "type": "string", "minLength": 3, "maxLength": 255 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["event", "productId", "productSlug", "country", "category", "retailer", "destinationDomain", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized editorial administrator record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 255 },
+        "role": { "type": "string", "enum": ["admin", "editor"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Editorial affiliate product catalog; published items are publicly readable, all mutations restricted to verified admins."
+    },
+    "/countries/{countryId}": {
+      "schema": { "$ref": "#/entities/Country" },
+      "description": "European markets configuration with SEO copy and currency defaults."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Editable retail categories with ordering and visibility flags."
+    },
+    "/analytics_events/{eventId}": {
+      "schema": { "$ref": "#/entities/AffiliateClickEvent" },
+      "description": "Privacy-safe outbound affiliate click events (create-only by consented shoppers, read-only by admins)."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Editorial admin registry (read by self/admin only, managed out-of-band)."
+    }
+  }
+}

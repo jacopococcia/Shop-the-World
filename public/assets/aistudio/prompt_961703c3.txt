@@ -1,0 +1,908 @@
+Agisci come un senior vibe-coding engineer, product designer, UX strategist, SEO specialist e full-stack developer. Crea un e-commerce editoriale professionale per prodotti retail in affiliazione, destinato al pubblico europeo.
+
+Il progetto si chiama:
+
+Shop the World
+
+Dominio:
+
+shoptheworld.eu
+
+L’obiettivo è creare uno store online credibile, elegante, mobile-first e facile da usare, nel quale gli utenti possano scoprire prodotti e offerte provenienti da diversi Paesi europei. Il sito non deve gestire direttamente pagamenti, ordini, resi o spedizioni. Quando l’utente decide di acquistare, deve essere indirizzato alla landing page del merchant tramite un link affiliato tracciabile.
+
+## 1. Obiettivi principali
+
+Realizza una piattaforma che permetta di:
+
+- mostrare prodotti retail in promozione;
+- organizzare i prodotti in base al Paese associato all’offerta;
+- organizzare i prodotti anche per categoria merceologica;
+- visualizzare immagini, video, nome e prezzo del prodotto;
+- inserire link affiliati verso le landing page dei merchant;
+- presentare schede prodotto persuasive, ma credibili;
+- offrire un’esperienza ottimizzata per smartphone, tablet e desktop;
+- supportare più lingue, mantenendo l’inglese come lingua principale;
+- preparare l’architettura per l’inserimento futuro di nuove offerte;
+- ottimizzare pagine e contenuti per i motori di ricerca;
+- comunicare chiaramente quando l’utente viene reindirizzato verso un sito esterno.
+
+Non creare un semplice catalogo statico. Crea un vero storefront europeo con qualità visiva e funzionale paragonabile a un moderno marketplace online.
+
+## 2. Lingua, geolocalizzazione e Paesi
+
+La lingua predefinita dell’interfaccia deve essere l’inglese.
+
+Il sito deve prevedere una struttura multilingua pronta per l’espansione. Ogni prodotto può avere contenuti nella lingua originale della landing page. Se il testo originale è in italiano, polacco, tedesco o in un’altra lingua, la descrizione estesa deve essere riscritta nella lingua originale del prodotto, mantenendo però i testi di navigazione generali del sito in inglese.
+
+I Paesi disponibili per la classificazione dei prodotti sono:
+
+- Italy
+- Poland
+- Estonia
+- Czech Republic
+- Slovakia
+- Slovenia
+- Hungary
+- Romania
+- Greece
+- Bulgaria
+- Croatia
+- Albania
+- Montenegro
+- Bosnia and Herzegovina
+- Serbia
+- Spain
+- Portugal
+- Latvia
+- Germany
+
+Usa nomi in inglese nell’interfaccia principale, con eventuale nome locale e codice ISO nei dati strutturati.
+
+Esempio:
+
+```json
+{
+  "name": "Italy",
+  "localName": "Italia",
+  "code": "IT",
+  "slug": "italy"
+}
+Ogni prodotto deve appartenere obbligatoriamente a un Paese. Il Paese deve essere visibile:
+    • nella scheda prodotto; 
+    • nei filtri; 
+    • nell’URL, quando appropriato; 
+    • nei dati strutturati SEO; 
+    • nella pagina prodotto; 
+    • nella sezione di navigazione geografica. 
+3. Identità del brand
+Nome:
+Shop the World
+Dominio:
+shoptheworld.eu
+Posizionamento:
+Uno store editoriale europeo che seleziona e presenta offerte interessanti provenienti da diversi Paesi, aiutando l’utente a scoprire prodotti utili, convenienti e affidabili.
+Tono di voce:
+    • professionale; 
+    • chiaro; 
+    • rassicurante; 
+    • informativo; 
+    • orientato ai vantaggi concreti; 
+    • persuasivo senza usare promesse ingannevoli; 
+    • adatto a un pubblico europeo internazionale. 
+Evita:
+    • tono aggressivamente commerciale; 
+    • claim assoluti non verificabili; 
+    • urgenza artificiale; 
+    • recensioni inventate spacciate per reali; 
+    • linguaggio pieno di maiuscole o punti esclamativi; 
+    • affermazioni mediche o finanziarie non supportate; 
+    • prezzi o sconti non presenti nella fonte originale. 
+4. Direzione estetica
+Progetta un’interfaccia premium, ordinata e rassicurante.
+Lo stile visivo deve comunicare:
+    • fiducia; 
+    • chiarezza; 
+    • convenienza; 
+    • qualità; 
+    • ampiezza dell’offerta; 
+    • facilità di navigazione. 
+Usa:
+    • sfondo chiaro, preferibilmente bianco o grigio molto tenue; 
+    • palette principale blu profondo, navy o petrolio; 
+    • colore secondario caldo e discreto, come arancio tenue, corallo o giallo dorato, solo per evidenziare promozioni e call to action; 
+    • ampio spazio bianco; 
+    • bordi arrotondati moderati; 
+    • ombre leggere; 
+    • tipografia sans-serif moderna e altamente leggibile; 
+    • gerarchia tipografica evidente; 
+    • immagini prodotto grandi e nitide; 
+    • elementi grafici sobri. 
+Non usare un’estetica da discount aggressivo. Il risultato deve apparire come uno store europeo serio e affidabile.
+Suggerimento palette
+:root {
+  --color-primary: #12304a;
+  --color-primary-dark: #0b2033;
+  --color-secondary: #e9a23b;
+  --color-accent: #d96c4f;
+  --color-background: #f7f9fb;
+  --color-surface: #ffffff;
+  --color-text: #17202a;
+  --color-muted: #687684;
+  --color-border: #e1e7ec;
+  --color-success: #2f8f68;
+}
+5. Struttura generale del sito
+Crea almeno le seguenti pagine:
+    1. Home page 
+    2. Pagina Shop All 
+    3. Pagina di un singolo Paese 
+    4. Pagina di una categoria 
+    5. Pagina prodotto 
+    6. Pagina Search Results 
+    7. Pagina About Shop the World 
+    8. Pagina Contact 
+    9. Pagina Editorial Policy 
+    10. Pagina Affiliate Disclosure 
+    11. Pagina Privacy Policy 
+    12. Pagina Cookie Policy 
+    13. Pagina Terms of Use 
+    14. Pagina 404 personalizzata 
+6. Header e navigazione
+L’header deve includere:
+    • logo testuale “Shop the World”; 
+    • eventuale icona semplice ispirata a una mappa, globo o punto geografico; 
+    • voce Shop; 
+    • voce Countries; 
+    • voce Categories; 
+    • campo di ricerca; 
+    • selettore lingua; 
+    • accesso rapido alla pagina delle offerte; 
+    • menu hamburger su mobile. 
+Struttura desktop consigliata:
+[Logo] [Shop] [Countries] [Categories] [Search] [Language] [Featured Deals]
+Su mobile:
+    • header compatto; 
+    • logo leggibile; 
+    • icona ricerca; 
+    • icona menu; 
+    • barra di ricerca facilmente raggiungibile; 
+    • menu a pannello o drawer; 
+    • filtri accessibili tramite pulsante sticky. 
+Il menu deve restare semplice. Non creare una navigazione sovraccarica.
+7. Home page
+La home page deve presentare immediatamente:
+Hero section
+Titolo suggerito:
+Discover Better Deals Across Europe
+Sottotitolo:
+Explore carefully selected products and special offers from trusted retailers across Europe.
+Call to action principali:
+    • Explore All Deals 
+    • Browse by Country 
+Inserisci un’immagine hero coerente con il brand, preferibilmente una composizione editoriale con prodotti retail, mappe stilizzate dell’Europa e dettagli di shopping moderno. Evita immagini troppo generiche o poco credibili.
+Sezioni della home page
+Crea le seguenti sezioni:
+    • Featured Deals; 
+    • Trending Products; 
+    • Explore by Country; 
+    • Shop by Category; 
+    • Recently Added; 
+    • Why Shop the World; 
+    • Editorial selection; 
+    • CTA finale verso tutte le offerte. 
+Sezione “Why Shop the World”
+Presenta 3 o 4 vantaggi, ad esempio:
+    • Curated product discovery; 
+    • Offers from multiple European markets; 
+    • Clear product information; 
+    • Direct access to the original retailer. 
+Non dichiarare che i merchant siano sempre verificati o affidabili se non esiste una procedura reale di verifica. Usa formule corrette come:
+We present product offers from external retailers and marketplaces. Always review the merchant’s terms before purchasing.
+8. Catalogo e pagine listing
+Le pagine di catalogo devono supportare:
+    • griglia prodotti; 
+    • visualizzazione lista, se utile; 
+    • ordinamento; 
+    • filtri; 
+    • paginazione oppure caricamento progressivo; 
+    • URL condivisibili; 
+    • stato vuoto; 
+    • gestione degli errori; 
+    • skeleton loading. 
+Filtri consigliati:
+    • Country; 
+    • Category; 
+    • Price range; 
+    • Discount percentage; 
+    • Product type; 
+    • Availability; 
+    • Language; 
+    • Newest; 
+    • Featured; 
+    • Best deal. 
+Ordinamenti:
+    • Recommended; 
+    • Newest; 
+    • Price low to high; 
+    • Price high to low; 
+    • Biggest discount; 
+    • Most popular. 
+Ogni filtro deve aggiornare l’URL tramite query parameter, ad esempio:
+/shop?country=italy&category=home&sort=discount
+Questo rende le pagine condivisibili e più facilmente indicizzabili.
+9. Card prodotto
+Ogni product card deve essere progettata con grande attenzione.
+La card deve includere:
+    • immagine principale; 
+    • badge del Paese; 
+    • badge “Deal”, “New” o “Featured”; 
+    • nome prodotto; 
+    • breve descrizione; 
+    • prezzo corrente; 
+    • prezzo precedente, se disponibile; 
+    • percentuale di sconto, se calcolabile; 
+    • valuta; 
+    • merchant o marketplace; 
+    • eventuale rating, solo se realmente disponibile; 
+    • pulsante “View Deal”; 
+    • icona per salvare il prodotto, se viene implementata una wishlist; 
+    • indicazione “External retailer” oppure un’icona di link esterno. 
+La card deve avere altezza coerente all’interno della griglia.
+Su mobile:
+    • una colonna su schermi piccoli; 
+    • due colonne su smartphone più larghi, se la leggibilità resta adeguata; 
+    • pulsanti facilmente cliccabili; 
+    • testo non troppo piccolo; 
+    • immagini con aspect ratio stabile per evitare layout shift. 
+10. Pagina prodotto
+La pagina prodotto deve essere il punto centrale dell’esperienza.
+Layout desktop:
+    • gallery immagini a sinistra; 
+    • informazioni principali a destra; 
+    • CTA evidente; 
+    • contenuti editoriali sotto la sezione principale. 
+Layout mobile:
+    • immagini a larghezza piena; 
+    • titolo e prezzo immediatamente visibili; 
+    • CTA sticky nella parte inferiore, senza coprire contenuti importanti; 
+    • accordion per dettagli, specifiche e informazioni sul merchant. 
+La pagina deve includere:
+Area principale
+    • breadcrumb; 
+    • nome prodotto; 
+    • Paese dell’offerta; 
+    • categoria; 
+    • rating, se disponibile; 
+    • prezzo attuale; 
+    • prezzo precedente; 
+    • sconto; 
+    • valuta; 
+    • disponibilità, se verificata; 
+    • nome del merchant; 
+    • call to action “View Offer” oppure “See Deal”; 
+    • nota chiara sul reindirizzamento esterno. 
+Testo consigliato vicino al pulsante:
+You will be redirected to the retailer’s website to complete your purchase.
+Se il prodotto è sponsorizzato o contiene un link affiliato, mostra:
+This page may contain affiliate links. We may earn a commission if you make a purchase, at no additional cost to you.
+Galleria immagini
+Supporta:
+    • immagine principale; 
+    • miniature; 
+    • zoom; 
+    • video prodotto, quando disponibile; 
+    • fallback se un’immagine non è disponibile; 
+    • lazy loading per le immagini secondarie; 
+    • alt text descrittivo. 
+Se il video è disponibile:
+    • mostra un player accessibile; 
+    • usa poster image; 
+    • non avviare automaticamente l’audio; 
+    • supporta controlli da tastiera; 
+    • evita di caricare video pesanti prima che siano necessari. 
+Descrizione editoriale
+La descrizione deve essere più ampia della descrizione originale, ma deve restare fedele alle informazioni disponibili.
+Struttura consigliata:
+    1. Short product summary 
+    2. Main benefits 
+    3. Key features 
+    4. How it can be used 
+    5. Who it may be suitable for 
+    6. Product details 
+    7. What makes the offer interesting 
+    8. Buying considerations 
+    9. Merchant and delivery notes, solo se presenti nella fonte 
+Non inventare caratteristiche tecniche, certificazioni, materiali, risultati o condizioni di garanzia.
+11. Riscrittura dei contenuti
+Prevedi un sistema nel quale, inserendo un link affiliato e un Paese, l’applicazione possa creare una bozza della scheda prodotto a partire dalla landing page.
+Input minimo:
+{
+  "affiliateUrl": "https://example.com/affiliate-link",
+  "country": "Italy",
+  "sourceLanguage": "it"
+}
+Il sistema deve provare a estrarre:
+    • titolo; 
+    • immagini; 
+    • video; 
+    • prezzo; 
+    • prezzo precedente; 
+    • valuta; 
+    • percentuale di sconto; 
+    • disponibilità; 
+    • merchant; 
+    • SKU o identificativo; 
+    • caratteristiche tecniche; 
+    • descrizione originale; 
+    • recensioni o rating realmente presenti; 
+    • URL canonico; 
+    • informazioni sulla consegna, se disponibili. 
+Importante: il browser frontend non deve tentare di fare scraping arbitrario di siti esterni se questo non è permesso. Prevedi un backend o un processo server-side autorizzato, rispettando:
+    • termini d’uso dei siti; 
+    • robots.txt; 
+    • copyright; 
+    • condizioni dei programmi di affiliazione; 
+    • limiti tecnici; 
+    • privacy; 
+    • regole di utilizzo delle API; 
+    • divieto di bypassare sistemi anti-bot o autenticazioni. 
+Se l’estrazione automatica non è possibile, mostra un pannello per l’inserimento manuale dei dati.
+12. Generazione della descrizione con AI
+Prevedi un workflow editoriale con stato:
+    • Draft; 
+    • Needs review; 
+    • Approved; 
+    • Published; 
+    • Archived. 
+La descrizione generata deve:
+    • usare la lingua originale della landing page; 
+    • essere più completa e leggibile; 
+    • concentrarsi sui benefit verificabili; 
+    • distinguere chiaramente fatti e opinioni; 
+    • evitare contenuti duplicati; 
+    • mantenere un tono professionale; 
+    • includere sottotitoli; 
+    • usare elenchi puntati quando utili; 
+    • essere adatta alla SEO; 
+    • non contenere informazioni non presenti nella fonte. 
+Non pubblicare automaticamente il contenuto generato senza revisione umana.
+13. Recensioni e prova sociale
+La richiesta di includere recensioni positive deve essere gestita in modo conforme e trasparente.
+Non creare recensioni false o inventate.
+Se le recensioni reali sono disponibili e il loro utilizzo è consentito:
+    • importa solo dati autorizzati; 
+    • conserva fonte e data; 
+    • mostra il rating reale; 
+    • indica il numero di recensioni; 
+    • collega, quando possibile, alla fonte originale; 
+    • non alterare il testo delle recensioni. 
+Se non sono disponibili recensioni verificabili, sostituisci la sezione con una delle seguenti alternative:
+    • “What shoppers are looking for”; 
+    • “Key reasons to consider this product”; 
+    • “Product highlights”; 
+    • “Information from the retailer”; 
+    • “Editor’s notes”. 
+Usa sempre un’etichetta trasparente, ad esempio:
+Information based on the retailer’s product page.
+Non usare frasi come “Thousands of customers love this product” senza dati verificabili.
+14. Modello dati prodotto
+Crea un modello dati estendibile. Esempio:
+type ProductStatus = "draft" | "needs_review" | "approved" | "published" | "archived";
+
+type Product = {
+  id: string;
+  slug: string;
+  title: string;
+  originalTitle?: string;
+  sourceLanguage?: string;
+
+  country: {
+    name: string;
+    slug: string;
+    isoCode: string;
+  };
+
+  category: {
+    name: string;
+    slug: string;
+  };
+
+  subcategory?: string;
+
+  description?: string;
+  shortDescription?: string;
+  benefits?: string[];
+  features?: string[];
+  specifications?: Record<string, string>;
+
+  images: {
+    url: string;
+    alt: string;
+    width?: number;
+    height?: number;
+    source?: string;
+  }[];
+
+  videos?: {
+    url: string;
+    poster?: string;
+    source?: string;
+  }[];
+
+  pricing: {
+    current: number;
+    previous?: number;
+    currency: string;
+    discountPercentage?: number;
+    priceLabel?: string;
+  };
+
+  retailer: {
+    name: string;
+    url: string;
+    logo?: string;
+  };
+
+  affiliateUrl: string;
+  canonicalSourceUrl?: string;
+
+  rating?: {
+    value: number;
+    count?: number;
+    source?: string;
+  };
+
+  reviews?: {
+    text: string;
+    rating?: number;
+    author?: string;
+    date?: string;
+    source?: string;
+  }[];
+
+  availability?: string;
+  shippingInformation?: string;
+  returnInformation?: string;
+
+  tags?: string[];
+  isFeatured?: boolean;
+  isNew?: boolean;
+
+  seo?: {
+    metaTitle?: string;
+    metaDescription?: string;
+    keywords?: string[];
+    ogImage?: string;
+  };
+
+  status: ProductStatus;
+  createdAt: string;
+  updatedAt: string;
+};
+15. Categorie merceologiche
+Prevedi categorie generiche, facilmente modificabili dal pannello amministrativo:
+    • Electronics 
+    • Home & Living 
+    • Fashion 
+    • Beauty & Personal Care 
+    • Health & Wellness 
+    • Sports & Outdoors 
+    • Kids & Family 
+    • Tools & DIY 
+    • Automotive 
+    • Travel & Accessories 
+    • Pet Supplies 
+    • Food & Beverage 
+    • Office & Stationery 
+    • Garden 
+    • Other 
+Le categorie devono poter essere rinominate, ordinate, nascoste o ampliate senza modificare il codice principale.
+16. Pannello amministrativo
+Crea una dashboard amministrativa protetta.
+Funzioni richieste:
+    • creazione manuale di un prodotto; 
+    • inserimento del link affiliato; 
+    • selezione del Paese; 
+    • selezione della categoria; 
+    • importazione dei dati dalla landing page; 
+    • caricamento immagini; 
+    • inserimento video; 
+    • generazione di una descrizione assistita; 
+    • revisione e modifica del testo; 
+    • gestione delle recensioni; 
+    • anteprima della pagina; 
+    • controllo SEO; 
+    • pubblicazione; 
+    • modifica; 
+    • archiviazione; 
+    • duplicazione di un prodotto; 
+    • ricerca nel catalogo; 
+    • filtro per stato; 
+    • gestione dei link rotti; 
+    • gestione dei prezzi; 
+    • gestione dei Paesi; 
+    • gestione delle categorie. 
+Campi obbligatori per pubblicare:
+    • titolo; 
+    • Paese; 
+    • categoria; 
+    • immagine principale; 
+    • prezzo oppure indicazione “Price unavailable”; 
+    • valuta, se il prezzo è presente; 
+    • link affiliato; 
+    • merchant; 
+    • descrizione; 
+    • disclosure affiliata; 
+    • stato approvato. 
+Se il prezzo è cambiato o non è più disponibile, non mostrare dati potenzialmente obsoleti come se fossero aggiornati. Mostra invece:
+Price and availability may change. Check the retailer’s website for the latest information.
+17. Link affiliati e tracciamento
+Tutti i link affiliati devono:
+    • aprirsi in modo sicuro; 
+    • usare rel="sponsored noopener noreferrer" quando appropriato; 
+    • essere tracciabili con analytics; 
+    • conservare i parametri UTM senza modificarli; 
+    • non essere mascherati in modo ingannevole; 
+    • mostrare chiaramente il passaggio verso un sito esterno. 
+Evento analytics consigliato:
+{
+  "event": "affiliate_click",
+  "productId": "product-id",
+  "productSlug": "product-slug",
+  "country": "italy",
+  "category": "home-living",
+  "retailer": "merchant-name",
+  "destinationDomain": "example.com"
+}
+Non memorizzare dati personali non necessari.
+18. SEO tecnico
+Ottimizza il progetto per SEO internazionale.
+Ogni pagina deve avere:
+    • title tag unico; 
+    • meta description unica; 
+    • URL leggibile; 
+    • canonical URL; 
+    • Open Graph metadata; 
+    • Twitter/X card metadata; 
+    • heading hierarchy corretta; 
+    • alt text per immagini; 
+    • breadcrumb; 
+    • dati strutturati JSON-LD. 
+Per le pagine prodotto usa, quando i dati sono validi:
+    • Product; 
+    • Offer; 
+    • BreadcrumbList; 
+    • AggregateRating, solo se reale e verificabile; 
+    • Review, solo se autorizzata e realmente disponibile. 
+Non inserire rating o recensioni nei dati strutturati se non sono visibili e verificabili nella pagina.
+Esempio concettuale:
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Product name",
+  "image": ["https://shoptheworld.eu/images/product.jpg"],
+  "description": "Product description",
+  "brand": {
+    "@type": "Brand",
+    "name": "Brand name"
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": "https://shoptheworld.eu/product/product-slug",
+    "priceCurrency": "EUR",
+    "price": "49.99",
+    "availability": "https://schema.org/InStock"
+  }
+}
+Genera inoltre:
+    • sitemap.xml; 
+    • robots.txt; 
+    • feed prodotti opzionale; 
+    • pagine Paese crawlable; 
+    • pagine categoria crawlable; 
+    • gestione corretta delle pagine con filtri; 
+    • redirect per slug modificati; 
+    • pagina 404 utile. 
+19. SEO per le pagine Paese
+Ogni Paese deve avere una pagina dedicata, ad esempio:
+/country/italy
+/country/poland
+/country/germany
+La pagina deve contenere:
+    • nome del Paese; 
+    • breve introduzione; 
+    • prodotti associati; 
+    • filtro per categoria; 
+    • ordinamento; 
+    • testo SEO originale; 
+    • link verso categorie e altri Paesi; 
+    • breadcrumb. 
+Titolo di esempio:
+Best Deals from Italy | Shop the World
+Descrizione di esempio:
+Explore selected product offers from Italy, including useful items, special promotions and retail deals available through external merchants.
+Evita testi duplicati cambiando soltanto il nome del Paese.
+20. Search
+Implementa una ricerca globale capace di cercare in:
+    • nome prodotto; 
+    • descrizione breve; 
+    • categoria; 
+    • Paese; 
+    • merchant; 
+    • tag; 
+    • caratteristiche principali. 
+La ricerca deve:
+    • mostrare suggerimenti; 
+    • gestire errori di battitura, se possibile; 
+    • mostrare il numero di risultati; 
+    • avere uno stato vuoto utile; 
+    • permettere di cancellare rapidamente la query; 
+    • funzionare bene su mobile. 
+Stato vuoto suggerito:
+No products matched your search.
+Try a different keyword, country or category.
+21. Mobile UX e accessibilità
+Il progetto deve essere mobile-first.
+Requisiti:
+    • layout responsive; 
+    • tap target di almeno circa 44px; 
+    • contrasto adeguato; 
+    • focus state visibili; 
+    • navigazione da tastiera; 
+    • label accessibili; 
+    • supporto per screen reader; 
+    • messaggi di errore comprensibili; 
+    • immagini con alt text; 
+    • nessun contenuto essenziale nascosto su mobile; 
+    • CTA sempre facilmente raggiungibili; 
+    • filtri in drawer o bottom sheet accessibile; 
+    • rispetto delle preferenze prefers-reduced-motion; 
+    • gestione corretta del focus nei modali. 
+Punta a una buona conformità WCAG 2.2 AA.
+22. Performance
+Ottimizza:
+    • immagini responsive; 
+    • formati WebP o AVIF quando supportati; 
+    • lazy loading; 
+    • dimensioni esplicite per immagini e video; 
+    • code splitting; 
+    • caching; 
+    • prefetch solo dove utile; 
+    • riduzione degli script di terze parti; 
+    • caricamento progressivo; 
+    • font locali o ottimizzati; 
+    • Core Web Vitals. 
+Evita autoplay video pesanti nella home page.
+23. Privacy, cookie e conformità
+Prevedi:
+    • banner cookie conforme alle normative europee; 
+    • consenso preventivo per analytics non essenziali; 
+    • possibilità di rifiutare i cookie non necessari; 
+    • centro preferenze; 
+    • privacy policy; 
+    • disclosure sui link affiliati; 
+    • informativa sui reindirizzamenti; 
+    • gestione dei dati amministrativi; 
+    • nessuna raccolta superflua di dati personali. 
+Testo base per l’affiliate disclosure:
+Shop the World may earn a commission when you click certain links and complete a purchase on an external retailer’s website. This does not increase the price you pay. Product prices, availability, delivery conditions and retailer policies may change. Please check the retailer’s website before purchasing.
+Questo testo deve essere adattabile in base alla normativa, ai programmi di affiliazione utilizzati e ai Paesi di riferimento.
+24. Fiducia e trasparenza
+Inserisci elementi che aumentino la fiducia senza fare promesse non dimostrate:
+    • pagina About; 
+    • metodologia di selezione delle offerte; 
+    • disclosure affiliata visibile; 
+    • link al merchant; 
+    • data di aggiornamento del prodotto; 
+    • indicazione della fonte dei dati; 
+    • avviso sul possibile cambiamento di prezzi e disponibilità; 
+    • contatti; 
+    • policy editoriali; 
+    • indicazione chiara che l’acquisto avviene sul sito esterno. 
+Ogni pagina prodotto dovrebbe avere una piccola sezione:
+Offer information
+Prices, availability and delivery terms are provided by the external retailer and may change. Please verify the latest details on the retailer’s website.
+25. Stack tecnico consigliato
+Se l’ambiente lo consente, utilizza:
+    • React; 
+    • TypeScript; 
+    • Vite oppure Next.js; 
+    • Tailwind CSS; 
+    • componenti accessibili; 
+    • routing strutturato; 
+    • backend server-side per importazione autorizzata; 
+    • database relazionale oppure documentale; 
+    • storage immagini; 
+    • autenticazione amministrativa; 
+    • validazione dati con schema; 
+    • API modulari; 
+    • environment variables per chiavi e configurazioni; 
+    • analytics rispettose della privacy. 
+Se Google AI Studio propone uno stack diverso, mantieni comunque questi requisiti:
+    • codice leggibile; 
+    • componenti riutilizzabili; 
+    • dati separati dalla UI; 
+    • validazione degli input; 
+    • gestione errori; 
+    • sicurezza; 
+    • possibilità di scalare il catalogo; 
+    • facilità di manutenzione. 
+Non inserire chiavi API nel frontend.
+26. Componenti riutilizzabili
+Crea almeno questi componenti:
+    • Header; 
+    • MobileNavigation; 
+    • Footer; 
+    • SearchBar; 
+    • CountrySelector; 
+    • CountryCard; 
+    • CategoryCard; 
+    • ProductCard; 
+    • ProductGrid; 
+    • ProductFilters; 
+    • SortDropdown; 
+    • PriceDisplay; 
+    • DiscountBadge; 
+    • CountryBadge; 
+    • ProductGallery; 
+    • ProductVideo; 
+    • AffiliateDisclosure; 
+    • ExternalLinkNotice; 
+    • Breadcrumbs; 
+    • RatingDisplay; 
+    • ReviewSection; 
+    • ProductSpecifications; 
+    • RelatedProducts; 
+    • EmptyState; 
+    • ErrorState; 
+    • LoadingSkeleton; 
+    • CookieBanner; 
+    • CookiePreferences; 
+    • AdminProductForm; 
+    • ProductImportPanel; 
+    • SeoPreview; 
+    • PublishControls. 
+27. Dati demo
+Crea dati demo realistici ma chiaramente modificabili.
+Inserisci almeno:
+    • 18 Paesi configurati; 
+    • 10 categorie; 
+    • 12 prodotti demo; 
+    • prodotti distribuiti tra più Paesi; 
+    • valute diverse quando necessario; 
+    • almeno un prodotto senza recensioni; 
+    • almeno un prodotto con video; 
+    • almeno un prodotto senza prezzo; 
+    • almeno un prodotto con sconto; 
+    • almeno un prodotto in lingua diversa dall’inglese. 
+Non usare link affiliati reali inventati. Per i dati demo usa URL placeholder espliciti, ad esempio:
+https://example.com/affiliate/product-1
+Segnala nel pannello amministrativo che i dati demo devono essere sostituiti prima della pubblicazione.
+28. Gestione delle valute
+Il sistema deve supportare almeno:
+    • EUR; 
+    • PLN; 
+    • CZK; 
+    • HUF; 
+    • RON; 
+    • BGN; 
+    • RSD; 
+    • ALL; 
+    • BAM; 
+    • GBP, se in futuro necessario. 
+Non convertire automaticamente i prezzi in una valuta diversa senza indicare che si tratta di una conversione stimata.
+Mostra sempre la valuta originale dell’offerta.
+29. Stati di errore
+Gestisci correttamente:
+    • landing page non raggiungibile; 
+    • immagini mancanti; 
+    • URL non valido; 
+    • prezzo non disponibile; 
+    • valuta mancante; 
+    • prodotto eliminato; 
+    • merchant non identificato; 
+    • duplicazione del prodotto; 
+    • errore di importazione; 
+    • errore API; 
+    • sessione amministrativa scaduta; 
+    • prodotto non pubblicabile per campi mancanti. 
+I messaggi devono essere chiari e orientati alla soluzione.
+30. Protezione dai contenuti non verificati
+Aggiungi controlli editoriali per impedire la pubblicazione di:
+    • recensioni generate senza fonte; 
+    • dati tecnici non verificati; 
+    • prezzi privi di data di aggiornamento; 
+    • immagini con copyright non autorizzato; 
+    • claim sanitari; 
+    • claim di risparmio non dimostrati; 
+    • descrizioni duplicate; 
+    • link affiliati mancanti; 
+    • contenuti che presentano il merchant come partner ufficiale senza conferma. 
+31. Comportamento del pulsante CTA
+Il pulsante principale della pagina prodotto deve:
+    1. registrare l’evento analytics, se il consenso è stato ottenuto; 
+    2. verificare che il link sia valido; 
+    3. aprire il link affiliato in modo sicuro; 
+    4. mostrare eventualmente un piccolo feedback; 
+    5. non bloccare l’utente con interstitial inutili; 
+    6. indicare che si tratta di un sito esterno. 
+Testi possibili:
+    • View Deal 
+    • See Offer 
+    • Visit Retailer 
+    • Check Current Price 
+    • Shop at Retailer 
+Scegli il testo in base alla disponibilità dei dati e al tipo di offerta.
+32. Qualità dei contenuti
+Genera testi editoriali naturali, specifici e utili.
+Una buona descrizione deve rispondere a:
+    • Che cos’è il prodotto? 
+    • Quale problema può aiutare a risolvere? 
+    • Quali sono i vantaggi più importanti? 
+    • Come si usa? 
+    • Quali caratteristiche lo distinguono? 
+    • Quali informazioni deve verificare l’utente prima dell’acquisto? 
+    • Perché l’offerta può essere interessante? 
+Non usare contenuti generici e ripetitivi.
+33. Output richiesto da Google AI Studio
+Genera:
+    1. la struttura completa dell’applicazione; 
+    2. il layout responsive; 
+    3. il sistema di routing; 
+    4. le pagine principali; 
+    5. il modello dati; 
+    6. i dati demo; 
+    7. il pannello amministrativo; 
+    8. l’interfaccia per importare un prodotto da un link; 
+    9. la gestione dei Paesi; 
+    10. la gestione delle categorie; 
+    11. il sistema di filtri e ricerca; 
+    12. la pagina prodotto; 
+    13. la SEO tecnica; 
+    14. la gestione affiliate; 
+    15. gli stati di caricamento e errore; 
+    16. la documentazione per l’installazione; 
+    17. le variabili d’ambiente necessarie; 
+    18. una guida per sostituire i dati demo; 
+    19. una lista dei punti che richiedono integrazione backend reale; 
+    20. una checklist di sicurezza e conformità. 
+34. Regole importanti di implementazione
+    • Non inventare recensioni reali. 
+    • Non presentare Shop the World come venditore diretto. 
+    • Non gestire ordini o pagamenti internamente. 
+    • Non promettere consegne, resi o disponibilità se non sono verificati. 
+    • Non nascondere il fatto che i link portano a siti esterni. 
+    • Non usare immagini protette senza autorizzazione. 
+    • Non mettere chiavi API nel codice client. 
+    • Non effettuare scraping non autorizzato. 
+    • Non pubblicare automaticamente contenuti AI senza revisione. 
+    • Non usare dark pattern. 
+    • Non rendere obbligatoria la registrazione per visualizzare i prodotti. 
+    • Non sacrificare accessibilità e performance per effetti visivi. 
+    • Non creare pagine duplicate per manipolare la SEO. 
+    • Non mostrare dati demo come offerte reali. 
+35. Risultato visivo atteso
+Il risultato finale deve sembrare:
+    • un marketplace editoriale europeo serio; 
+    • una piattaforma moderna di scoperta prodotti; 
+    • uno store facile da usare; 
+    • un servizio trasparente; 
+    • una soluzione piacevole su smartphone; 
+    • una piattaforma pronta a crescere con nuove offerte, Paesi, categorie e merchant. 
+La prima versione deve includere un catalogo demo completo, una home page curata, pagine Paese, pagine categoria, ricerca, filtri, pagina prodotto, disclosure affiliata e dashboard amministrativa.
+Prima di concludere, verifica:
+    • responsive design su mobile e desktop; 
+    • corretto funzionamento dei filtri; 
+    • corretto funzionamento della ricerca; 
+    • validazione dei link affiliati; 
+    • accessibilità dei componenti; 
+    • validità degli URL; 
+    • gestione degli errori; 
+    • corretto rendering dei dati SEO; 
+    • assenza di recensioni inventate; 
+    • presenza della disclosure; 
+    • corretto comportamento dei prezzi; 
+    • presenza del Paese in ogni prodotto; 
+    • assenza di chiavi sensibili nel frontend; 
+    • qualità dei dati demo; 
+    • chiarezza del percorso che porta l’utente dal prodotto al merchant esterno. 
