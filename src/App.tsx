@@ -34,7 +34,7 @@ export default function App() {
   return (
     <ErrorBoundary>
       <StoreProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <ScrollToTop />
           <div className="flex min-h-screen flex-col bg-[#f7f9fb] text-[#17202a]">
             <a

@@ -179,10 +179,15 @@ export function ProductMediaVisual({
     );
   }
 
+  const resolvedSrc =
+    src && src.startsWith('/src/assets/')
+      ? `${import.meta.env.BASE_URL}${src.replace(/^\//, '')}`
+      : src;
+
   return (
     <div className={`relative aspect-[4/3] w-full overflow-hidden bg-[#f5f7fa] ${className}`}>
       <img
-        src={src}
+        src={resolvedSrc}
         alt={alt}
         loading={loading}
         referrerPolicy="no-referrer"

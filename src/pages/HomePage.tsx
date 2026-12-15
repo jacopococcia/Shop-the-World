@@ -160,7 +160,7 @@ export function HomePage() {
             <div className="lg:col-span-6">
               <div className="h-full overflow-hidden rounded-2xl border border-[#e1e7ec] bg-[#eef2f6]">
                 <img
-                  src={HERO_EDITORIAL_IMAGE}
+                  src={`${import.meta.env.BASE_URL}${HERO_EDITORIAL_IMAGE.replace(/^\//, '')}`}
                   alt="Curated European retail products arranged on pale travertine beside an architectural outline of Europe"
                   referrerPolicy="no-referrer"
                   className="aspect-[16/9] h-full w-full object-cover lg:aspect-auto"
