@@ -10,6 +10,12 @@ import { z } from 'zod';
 import { DEFAULT_COUNTRIES } from './src/data/countries.ts';
 import { DEFAULT_CATEGORIES } from './src/data/categories.ts';
 import { DEMO_PRODUCTS } from './src/data/demoProducts.ts';
+import {
+  buildProductsJsonFeed,
+  buildRobotsTxt,
+  buildRssXml,
+  buildSitemapXml,
+} from './src/utils/seoFeeds.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -428,68 +434,25 @@ async function startServer() {
 
   // Technical SEO: robots.txt
   app.get('/robots.txt', (_req, res) => {
-    res.type('text/plain').send(
-      [
-        'User-agent: *',
-        'Allow: /',
-        'Disallow: /admin',
-        'Disallow: /api/',
-        `Sitemap: ${SITE_ORIGIN}/sitemap.xml`,
-      ].join('\n')
-    );
+    res.type('text/plain').send(buildRobotsTxt(SITE_ORIGIN));
   });
 
   // Technical SEO: dynamic sitemap.xml
   app.get('/sitemap.xml', (_req, res) => {
-    const staticRoutes = [
-      '/',
-      '/shop',
-      '/about',
-      '/contact',
-      '/editorial-policy',
-      '/affiliate-disclosure',
-      '/privacy-policy',
-      '/cookie-policy',
-      '/terms-of-use',
-    ];
-    const countryRoutes = DEFAULT_COUNTRIES.filter((c) => c.isActive).map((c) => `/country/${c.slug}`);
-    const categoryRoutes = DEFAULT_CATEGORIES.filter((c) => c.isVisible).map((c) => `/category/${c.slug}`);
-    const productRoutes = DEMO_PRODUCTS.filter((p) => p.status === 'published').map((p) => `/product/${p.slug}`);
-    const allUrls = [...staticRoutes, ...countryRoutes, ...categoryRoutes, ...productRoutes];
-
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${allUrls
-  .map(
-    (route) => `  <url>
-    <loc>${SITE_ORIGIN}${route}</loc>
-    <changefreq>${route.startsWith('/product/') ? 'daily' : 'weekly'}</changefreq>
-  </url>`
-  )
-  .join('\n')}
-</urlset>`;
+    const xml = buildSitemapXml(DEFAULT_COUNTRIES, DEFAULT_CATEGORIES, DEMO_PRODUCTS, SITE_ORIGIN);
     res.type('application/xml').send(xml);
+  });
+
+  // Technical SEO: RSS 2.0 feed (/rss.xml and /feed.xml alias)
+  app.get(['/rss.xml', '/feed.xml'], (_req, res) => {
+    const rss = buildRssXml(DEMO_PRODUCTS, SITE_ORIGIN);
+    res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8');
+    res.send(rss);
   });
 
   // Optional structured product feed
   app.get('/feed/products.json', (_req, res) => {
-    res.json({
-      source: 'Shop the World',
-      domain: SITE_ORIGIN,
-      disclaimer:
-        'Demo catalog feed. Prices and availability are provided by external retailers and may change.',
-      items: DEMO_PRODUCTS.filter((p) => p.status === 'published').map((p) => ({
-        id: p.id,
-        slug: p.slug,
-        url: `${SITE_ORIGIN}/product/${p.slug}`,
-        title: p.title,
-        country: p.country,
-        category: p.category,
-        pricing: p.pricing,
-        retailer: p.retailer.name,
-        updatedAt: p.updatedAt,
-      })),
-    });
+    res.json(buildProductsJsonFeed(DEMO_PRODUCTS, SITE_ORIGIN));
   });
 
   if (process.env.NODE_ENV !== 'production') {

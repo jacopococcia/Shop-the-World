@@ -13,6 +13,9 @@ import {
   serializeFiltersToSearchParams,
   validateAffiliateUrl,
 } from './catalogEngine';
+import { DEFAULT_CATEGORIES } from '../data/categories';
+import { DEFAULT_COUNTRIES } from '../data/countries';
+import { buildRobotsTxt, buildRssXml, buildSitemapXml } from './seoFeeds';
 
 test('formatOriginalPrice formats European currencies cleanly and handles null price', () => {
   assert.equal(formatOriginalPrice(null, 'RON'), 'Price unavailable');
@@ -151,4 +154,26 @@ test('all 12 live Italian affiliate listings preserve exact links, unique slugs,
     assert.equal('aggregateRating' in productSchema, false);
     assert.equal('review' in productSchema, false);
   }
+});
+
+test('buildSitemapXml, buildRssXml, and buildRobotsTxt generate valid XML and cover live catalog', () => {
+  const origin = 'https://shoptheworld.eu';
+  const robots = buildRobotsTxt(origin);
+  assert.match(robots, /Sitemap: https:\/\/shoptheworld\.eu\/sitemap\.xml/);
+
+  const sitemap = buildSitemapXml(DEFAULT_COUNTRIES, DEFAULT_CATEGORIES, DEMO_PRODUCTS, origin);
+  assert.ok(sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
+  assert.match(sitemap, /<loc>https:\/\/shoptheworld\.eu\/country\/italy<\/loc>/);
+  assert.match(
+    sitemap,
+    /<loc>https:\/\/shoptheworld\.eu\/product\/keto-brucia-integratore-alimentare-compresse-italia<\/loc>/
+  );
+
+  const rss = buildRssXml(DEMO_PRODUCTS, origin);
+  assert.ok(rss.includes('<rss version="2.0"'));
+  assert.ok(rss.includes('href="https://shoptheworld.eu/rss.xml" rel="self"'));
+  assert.ok(rss.includes('&amp;'));
+  const itemCount = (rss.match(/<item>/g) || []).length;
+  const publishedCount = DEMO_PRODUCTS.filter((p) => p.status === 'published').length;
+  assert.equal(itemCount, publishedCount);
 });

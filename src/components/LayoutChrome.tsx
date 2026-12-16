@@ -411,6 +411,11 @@ export function Footer() {
                   Sitemap (XML)
                 </a>
               </li>
+              <li>
+                <a href="/rss.xml" className="hover:text-[#12304a] hover:underline">
+                  RSS Feed (XML)
+                </a>
+              </li>
             </ul>
           </div>
         </div>

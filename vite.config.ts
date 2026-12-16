@@ -3,6 +3,15 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {DEFAULT_CATEGORIES} from './src/data/categories.ts';
+import {DEFAULT_COUNTRIES} from './src/data/countries.ts';
+import {DEMO_PRODUCTS} from './src/data/demoProducts.ts';
+import {
+  buildProductsJsonFeed,
+  buildRobotsTxt,
+  buildRssXml,
+  buildSitemapXml,
+} from './src/utils/seoFeeds.ts';
 
 export default defineConfig(() => {
   return {
@@ -25,6 +34,35 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+          if (fs.existsSync(distDir)) {
+            const cnamePath = path.resolve(__dirname, 'public/CNAME');
+            const cnameDomain = fs.existsSync(cnamePath)
+              ? fs.readFileSync(cnamePath, 'utf8').trim()
+              : '';
+            const cnameOrigin = cnameDomain ? `https://${cnameDomain.replace(/^https?:\/\//, '')}` : '';
+            const siteOrigin = (
+              process.env.SITE_URL ||
+              cnameOrigin ||
+              process.env.APP_URL ||
+              'https://shoptheworld.eu'
+            ).replace(/\/$/, '');
+            fs.writeFileSync(path.join(distDir, 'robots.txt'), buildRobotsTxt(siteOrigin), 'utf8');
+            fs.writeFileSync(
+              path.join(distDir, 'sitemap.xml'),
+              buildSitemapXml(DEFAULT_COUNTRIES, DEFAULT_CATEGORIES, DEMO_PRODUCTS, siteOrigin),
+              'utf8'
+            );
+            const rssXml = buildRssXml(DEMO_PRODUCTS, siteOrigin);
+            fs.writeFileSync(path.join(distDir, 'rss.xml'), rssXml, 'utf8');
+            fs.writeFileSync(path.join(distDir, 'feed.xml'), rssXml, 'utf8');
+            const feedDir = path.join(distDir, 'feed');
+            fs.mkdirSync(feedDir, {recursive: true});
+            fs.writeFileSync(
+              path.join(feedDir, 'products.json'),
+              JSON.stringify(buildProductsJsonFeed(DEMO_PRODUCTS, siteOrigin), null, 2),
+              'utf8'
+            );
           }
         },
       },
