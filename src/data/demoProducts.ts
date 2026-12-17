@@ -557,6 +557,13 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     images: [
       {
+        url: '/src/assets/images/cordless_drill_oak_workbench_1797528704026.jpg',
+        alt: '18V cordless brushless drill on a solid European oiled oak carpentry workbench',
+        width: 1200,
+        height: 896,
+        source: 'Shop the World Editorial Studio',
+      },
+      {
         url: 'preset://tools-drill',
         alt: 'Technical studio illustration of an 18V brushless cordless drill and battery pack',
         width: 1200,
@@ -642,6 +649,13 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     images: [
       {
+        url: '/src/assets/images/canvas_backpack_trail_flask_1797528704054.jpg',
+        alt: 'Waxed cotton canvas and vegetable-tanned leather cabin daypack on alpine limestone bench',
+        width: 1200,
+        height: 896,
+        source: 'Shop the World Editorial Studio',
+      },
+      {
         url: 'preset://travel-backpack',
         alt: 'Minimal editorial studio diagram of a 24L waxed canvas European cabin backpack',
         width: 1200,
@@ -721,6 +735,13 @@ export const DEMO_PRODUCTS: Product[] = [
       Weight: '340 g',
     },
     images: [
+      {
+        url: '/src/assets/images/canvas_backpack_trail_flask_1797528704054.jpg',
+        alt: 'Brushed stainless steel vacuum trail flask beside travel pack on sunlit alpine stone bench',
+        width: 1200,
+        height: 896,
+        source: 'Shop the World Editorial Studio',
+      },
       {
         url: 'preset://outdoor-flask',
         alt: 'Clean architectural illustration of a matte slate vacuum-insulated 750 ml stainless steel trail flask',
@@ -805,6 +826,13 @@ export const DEMO_PRODUCTS: Product[] = [
       Materials: 'Anodized Aluminum, Steel Base',
     },
     images: [
+      {
+        url: '/src/assets/images/architectural_lamp_walnut_desk_1797528706771.jpg',
+        alt: 'Matte black articulated architectural LED desk lamp illuminating a walnut study desk',
+        width: 1200,
+        height: 896,
+        source: 'Shop the World Editorial Studio',
+      },
       {
         url: 'preset://office-lamp',
         alt: 'Minimal architectural illustration of an articulated navy and brushed aluminum LED desk lamp',
@@ -965,6 +993,13 @@ export const DEMO_PRODUCTS: Product[] = [
       Fragrance: 'Unscented / Essential-Oil Free',
     },
     images: [
+      {
+        url: '/src/assets/images/hyaluronic_skincare_ritual_1797527924344.jpg',
+        alt: 'Botanical skincare glass jar and gentle daily facial cleansing ritual in warm daylight',
+        width: 1200,
+        height: 896,
+        source: 'Shop the World Editorial Studio',
+      },
       {
         url: 'preset://beauty-balm',
         alt: 'Studio graphic representation of a frosted glass cleansing balm jar with aluminum cap',

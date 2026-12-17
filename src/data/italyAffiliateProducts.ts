@@ -66,6 +66,13 @@ export const ITALY_AFFILIATE_PRODUCTS: Product[] = [
         source: 'Retailer landing page',
       },
       {
+        url: '/src/assets/images/metabolic_botanical_tea_kit_1797527925098.jpg',
+        alt: 'Routine benessere con tè verde, cannella, semi di lino e integratori botanici su tavolo naturale',
+        width: 1200,
+        height: 896,
+        source: 'Shop the World Editorial Studio',
+      },
+      {
         url: 'https://offerte2019.space/landing/ntm/ketobrucia_1x49_confermatelefonica/2/wp-content/uploads/2022/09/PRODUCT.png',
         alt: 'Confezione Keto Brucia integratore alimentare',
         width: 421,
@@ -180,6 +187,13 @@ export const ITALY_AFFILIATE_PRODUCTS: Product[] = [
         source: 'Retailer landing page',
       },
       {
+        url: '/src/assets/images/metabolic_botanical_tea_kit_1797527925098.jpg',
+        alt: 'Composizione editoriale con spezie naturali, curcuma, zenzero e routine metabolica quotidiana',
+        width: 1200,
+        height: 896,
+        source: 'Shop the World Editorial Studio',
+      },
+      {
         url: 'https://offerte2019.store/landing/htf/piperinaecurcumazenzerolimonepremium/3/img/tutto-meglio-natura-prodotto.png',
         alt: 'Ingredienti naturali Piperina, Curcuma, Zenzero e Limone',
         source: 'Retailer landing page',
@@ -276,6 +290,13 @@ export const ITALY_AFFILIATE_PRODUCTS: Product[] = [
         url: 'https://offerte2019.info/landing/ntm/aloeverapura_2x59/1/wp-content/uploads/2023/03/img-1.png',
         alt: 'Aloe Vera Pura – Integratore in compresse con Aloe Vera e Tè Verde',
         source: 'Retailer landing page',
+      },
+      {
+        url: '/src/assets/images/metabolic_botanical_tea_kit_1797527925098.jpg',
+        alt: 'Routine quotidiana con tè verde, erbe drenanti e acqua su legno naturale',
+        width: 1200,
+        height: 896,
+        source: 'Shop the World Editorial Studio',
       },
       {
         url: 'https://offerte2019.info/landing/ntm/aloeverapura_2x59/1/wp-content/uploads/2023/03/howtouse.jpg',
@@ -380,6 +401,13 @@ export const ITALY_AFFILIATE_PRODUCTS: Product[] = [
         source: 'Retailer landing page',
       },
       {
+        url: '/src/assets/images/hair_scalp_botanical_care_1797528700833.jpg',
+        alt: 'Rituale tricologico quotidiano con flacone spray ambrato, rosmarino fresco e spazzola in legno',
+        width: 1200,
+        height: 896,
+        source: 'Shop the World Editorial Studio',
+      },
+      {
         url: 'https://link.offerte2019.info/landing/ntm/rikrestin_2x49/3/wp-content/uploads/2026/10/guida-capelli.jpg',
         alt: 'Guida alla routine cosmetica per il cuoio capelluto RiKrestin Plus',
         source: 'Retailer landing page',
@@ -477,6 +505,13 @@ export const ITALY_AFFILIATE_PRODUCTS: Product[] = [
         url: 'https://link.offerte2019.store/landing/ntm/tricorosmarinus_2x49/1/wp-content/uploads/elementor/thumbs/pack.png',
         alt: 'Trico Rosmarinus – Lozione per capelli al rosmarino, fieno greco, arginina e pantenolo',
         source: 'Retailer landing page',
+      },
+      {
+        url: '/src/assets/images/hair_scalp_botanical_care_1797528700833.jpg',
+        alt: 'Cura naturale dei capelli con rametti di rosmarino fresco, spazzola e flacone in vetro ambrato',
+        width: 1200,
+        height: 896,
+        source: 'Shop the World Editorial Studio',
       },
       {
         url: 'https://link.offerte2019.store/landing/ntm/tricorosmarinus_2x49/1/wp-content/uploads/2023/03/img-1.png',
@@ -578,6 +613,13 @@ export const ITALY_AFFILIATE_PRODUCTS: Product[] = [
         source: 'Retailer landing page',
       },
       {
+        url: '/src/assets/images/hair_scalp_botanical_care_1797528700833.jpg',
+        alt: 'Ambiente bagno luminoso con lozione spray capelli, rosmarino e spazzola in legno di faggio',
+        width: 1200,
+        height: 896,
+        source: 'Shop the World Editorial Studio',
+      },
+      {
         url: 'https://offerte2019.store/landing/htf/foltina/3/htf_image_65e6faa8e531b46f04fe3892e56b2559/prodotto20.png',
         alt: 'Confezione Foltina Plus spray per capelli',
         source: 'Retailer landing page',
@@ -673,6 +715,13 @@ export const ITALY_AFFILIATE_PRODUCTS: Product[] = [
         url: 'https://offerte2019.store/landing/ntm/hairmaxine_2x49/4/htf_image_297999e1bc3ef12da5d55bae23a481b5/small-bottle.jpg',
         alt: 'Hair Maxine – Flacone spray lozione cosmetica per capelli con arginina',
         source: 'Retailer landing page',
+      },
+      {
+        url: '/src/assets/images/hair_scalp_botanical_care_1797528700833.jpg',
+        alt: 'Routine cosmetica capelli e cuoio capelluto con flacone spray ambrato su marmo travertino',
+        width: 1200,
+        height: 896,
+        source: 'Shop the World Editorial Studio',
       },
       {
         url: 'https://offerte2019.store/landing/ntm/hairmaxine_2x49/4/htf_image_297999e1bc3ef12da5d55bae23a481b5/index-1.jpg',
@@ -773,6 +822,13 @@ export const ITALY_AFFILIATE_PRODUCTS: Product[] = [
         source: 'Retailer landing page',
       },
       {
+        url: '/src/assets/images/hair_scalp_botanical_care_1797528700833.jpg',
+        alt: 'Cura quotidiana della chioma con spray botanico, spazzola in legno e asciugamano in cotone',
+        width: 1200,
+        height: 896,
+        source: 'Shop the World Editorial Studio',
+      },
+      {
         url: 'https://offerte2019.store/landing/ntm/hairtivator_2x49/4/htf_image_297999e1bc3ef12da5d55bae23a481b5/index-1.jpg',
         alt: 'Confezione Hairtivator spray capelli',
         source: 'Retailer landing page',
@@ -869,6 +925,13 @@ export const ITALY_AFFILIATE_PRODUCTS: Product[] = [
         url: 'https://link.offerte2019.site/landing/htf/tauroplus/1/img/PRODUCT.png',
         alt: 'Tauro Plus – Integratore alimentare uomo con taurina, ginseng e tribulus terrestris',
         source: 'Retailer landing page',
+      },
+      {
+        url: '/src/assets/images/vitality_adaptogen_herbs_1797527926732.jpg',
+        alt: 'Radici di ginseng, estratti botanici tonico-adattogeni ed energia naturale maschile',
+        width: 1200,
+        height: 896,
+        source: 'Shop the World Editorial Studio',
       },
       {
         url: 'https://link.offerte2019.site/landing/htf/tauroplus/1/img/PRODUCT1.png',
@@ -972,6 +1035,13 @@ export const ITALY_AFFILIATE_PRODUCTS: Product[] = [
         source: 'Retailer landing page',
       },
       {
+        url: '/src/assets/images/himalayan_foot_spa_ritual_1797528702850.jpg',
+        alt: 'Rituale serale di relax per i piedi con cristalli di sale rosa dell’Himalaya ed erbe officinali',
+        width: 1200,
+        height: 896,
+        source: 'Shop the World Editorial Studio',
+      },
+      {
         url: 'https://offerte2019.store/landing/htf/detopatch/2/htf_image_2c6775633497ef367e98bf5747f66ff2/piperina-prodotto20.png',
         alt: 'Confezione Deto Patch cerotti piedi',
         source: 'Retailer landing page',
@@ -1070,6 +1140,13 @@ export const ITALY_AFFILIATE_PRODUCTS: Product[] = [
         source: 'Retailer landing page',
       },
       {
+        url: '/src/assets/images/mint_ginger_fresh_ritual_1797528701210.jpg',
+        alt: 'Flacone tascabile per igiene orale con foglie fresche di menta, zenzero e scorza di limone',
+        width: 1200,
+        height: 896,
+        source: 'Shop the World Editorial Studio',
+      },
+      {
         url: 'https://offerte2019.space/landing/htf/nosmoke/2/htf_image_2c6775633497ef367e98bf5747f66ff2/piperina-prodotto20.png',
         alt: 'Flacone tascabile NoSmoke spray orale',
         source: 'Retailer landing page',
@@ -1166,6 +1243,13 @@ export const ITALY_AFFILIATE_PRODUCTS: Product[] = [
         url: 'https://offerte2019.site/landing/ntm/adipepatch_2x55/2/images/beauty/banner.png',
         alt: 'Adipe Patch – Cerotti cosmetici corpo con ananas, betulla, curcuma e maca (2 confezioni)',
         source: 'Retailer landing page',
+      },
+      {
+        url: '/src/assets/images/body_firming_spa_botanicals_1797527923519.jpg',
+        alt: 'Trattamento cosmetico corpo con ingredienti vegetali drenanti e tonalità naturali da spa',
+        width: 1200,
+        height: 896,
+        source: 'Shop the World Editorial Studio',
       },
       {
         url: 'https://offerte2019.site/landing/ntm/adipepatch_2x55/2/images/beauty/about_img.png',

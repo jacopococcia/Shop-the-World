@@ -135,6 +135,7 @@ export function ProductDetailPage() {
         {/* Left: Gallery & Video */}
         <div className="lg:col-span-7">
           <ProductGallery
+            key={product.id}
             images={product.images}
             videos={product.videos}
             productTitle={product.title}
