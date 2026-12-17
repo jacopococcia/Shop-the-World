@@ -121,8 +121,8 @@ test('buildProductJsonLd omits AggregateRating and Review when not verified on p
   assert.ok('review' in withJson.productSchema);
 });
 
-test('all 12 live Italian affiliate listings preserve exact links, unique slugs, and pass compliance', () => {
-  assert.equal(ITALY_AFFILIATE_PRODUCTS.length, 12);
+test('all 29 live Italian affiliate listings preserve exact links, unique slugs, multi-image galleries, and pass compliance', () => {
+  assert.equal(ITALY_AFFILIATE_PRODUCTS.length, 29);
   const slugs = new Set<string>();
   const urls = new Set<string>();
 
@@ -133,6 +133,7 @@ test('all 12 live Italian affiliate listings preserve exact links, unique slugs,
     slugs.add(item.slug);
     assert.ok(!urls.has(item.affiliateUrl), `Duplicate affiliateUrl: ${item.affiliateUrl}`);
     urls.add(item.affiliateUrl);
+    assert.ok(item.images.length >= 2, `Expected multi-image gallery for ${item.id}`);
 
     const urlCheck = validateAffiliateUrl(item.affiliateUrl);
     assert.equal(urlCheck.valid, true, `Invalid URL for ${item.id}`);

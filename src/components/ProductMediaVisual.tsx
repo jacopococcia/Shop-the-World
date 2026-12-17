@@ -194,7 +194,9 @@ export function ProductMediaVisual({
         onLoad={(e) => {
           const img = e.currentTarget;
           const isPortrait = img.naturalHeight > img.naturalWidth * 1.02;
-          const isCutoutPng = /\.png(\?|$)/i.test(src || '') && img.naturalWidth < 700;
+          const isCutoutPng =
+            /\.png(\?|$)/i.test(src || '') &&
+            (img.naturalWidth < 700 || img.naturalHeight >= img.naturalWidth * 0.85);
           if (isPortrait || isCutoutPng) {
             setUseContain(true);
           }

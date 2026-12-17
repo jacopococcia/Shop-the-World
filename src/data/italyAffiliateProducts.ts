@@ -1212,3 +1212,8 @@ export const ITALY_AFFILIATE_PRODUCTS: Product[] = [
     updatedAt: '2026-12-15T17:55:00Z',
   },
 ];
+
+import { ITALY_AFFILIATE_PRODUCTS_BATCH_2 } from './italyAffiliateProductsBatch2';
+
+ITALY_AFFILIATE_PRODUCTS.push(...ITALY_AFFILIATE_PRODUCTS_BATCH_2);
+
