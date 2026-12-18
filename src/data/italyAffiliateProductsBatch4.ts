@@ -35,7 +35,7 @@ export const ITALY_AFFILIATE_PRODUCTS_BATCH_4: Product[] = [
     shortDescription:
       'Pocket botanical oral breath spray formulated with tea tree essential oil, peppermint, eucalyptus, and lemon extract — Italian 2-for-1 promo at €49.99 (-44%).',
     description:
-      'Pensato per mantenere una sensazione di alito fresco fuori casa dopo i pasti, il caffè o durante la giornata lavorativa, Mentalip Alito è uno spray orale tascabile a erogazione mirata.\n\nLa formula associa olio essenziale di Tea Tree (Melaleuca), menta piperita, eucalipto ed estratto di limone ad azione purificante e rinfrescante. Proposto sul mercato italiano in offerta 2×1 a €49,99 invece di €89,00 (-44%) con pagamento alla consegna.',
+      'Sentirsi a proprio agio da vicino dopo un pranzo fuori, un caffè al volo o una lunga giornata di lavoro fa la differenza nelle relazioni quotidiane. Mentalip Alito è uno spray orale tascabile studiato per donare in 2 o 3 spruzzi una sensazione immediata e prolungata di alito fresco, senza dover ricorrere a caramelle o gomme zuccherate.\n\nLa formula botanica unisce olio essenziale di Tea Tree (Melaleuca), menta piperita, eucalipto ed estratto di limone, noti per le loro proprietà purificanti, balsamiche e deodoranti sul cavo orale. Grazie alla promozione italiana 2×1 puoi avere due flaconi pratici da tenere uno in borsa e uno sulla scrivania a €49,99 invece di €89,00 (-44%), con possibilità di pagare direttamente alla consegna.',
     editorialSections: {
       shortSummary:
         'Spray orale tascabile con Tea Tree Oil, eucalipto, menta e limone in promozione 2×1 a €49,99 anziché €89,00 (-44%).',
@@ -151,7 +151,7 @@ export const ITALY_AFFILIATE_PRODUCTS_BATCH_4: Product[] = [
     shortDescription:
       'Hydrating and smoothing facial and eye-contour emulgel formulated with snail mucin extract, shea butter, and vitamin E — 2-for-1 Italian offer at €49.99.',
     description:
-      'Lumaxine è un emulgel cosmetico studiato per il trattamento quotidiano delle zone più delicate del viso, incluso il contorno occhi e labbra.\n\nLa formulazione combina estratto di bava di lumaca ad effetto filmogeno e levigante con burro di karitè nutriente e vitamina E antiossidante. Proposto in promozione italiana 2×1 a €49,99 per due flaconi.',
+      'Il contorno occhi e la zona delle labbra sono i primi punti del viso a mostrare segni di stanchezza, notti brevi e disidratazione, dove molte creme tradizionali risultano troppo pesanti o poco incisive. Lumaxine è un emulgel cosmetico a rapido assorbimento formulato specificamente per donare freschezza immediata e un aspetto più disteso e riposato allo sguardo.\n\nLa formula combina estratto di bava di lumaca ad effetto filmogeno e levigante cosmetico con burro di karitè nutriente e vitamina E antiossidante, aiutando a mantenere la pelle morbida, elastica e luminosa tutto il giorno. L’offerta italiana 2×1 include due flaconi completi a €49,99 (-50%), permettendoti di seguire con continuità la routine mattina e sera.',
     editorialSections: {
       shortSummary:
         'Emulgel viso e contorno occhi con estratti di bava di lumaca, burro di karitè e vitamina E in offerta 2×1 a €49,99.',
@@ -260,7 +260,7 @@ export const ITALY_AFFILIATE_PRODUCTS_BATCH_4: Product[] = [
     shortDescription:
       'Plant-based oral relaxation spray formulated with hawthorn (biancospino), ashwagandha, and vitamin B2 — 2-bottle Italian bundle at €49.99.',
     description:
-      'Relanatur è un integratore alimentare in formato spray pratico pensato per accompagnare le giornate intense favorendo il fisiologico rilassamento mentale.\n\nLa composizione unisce estratti di Biancospino e Ashwagandha con Vitamina B2, in un flacone compatto comodo da portare sempre con sé. La promozione italiana offre due confezioni a €49,99.',
+      'Ritmi serrati, impegni familiari e pressione lavorativa possono mettere a dura prova la serenità mentale, rendendo difficile staccare la spina e mantenere lucidità nei momenti più intensi della giornata. Relanatur nasce come integratore alimentare in spray orale pratico e discreto, pensato per accompagnarti ovunque senza bisogno d’acqua quando senti il bisogno di ritrovare calma ed equilibrio.\n\nLa composizione botanica unisce estratti di Biancospino e Ashwagandha con Vitamina B2, piante tradizionalmente apprezzate per favorire il fisiologico rilassamento e il benessere psicofisico (fino a 9 erogazioni al giorno secondo necessità). La promozione italiana propone due confezioni complete a €49,99, ideali per avere una scorta sia a casa sia fuori.',
     editorialSections: {
       shortSummary:
         'Integratore in spray orale con biancospino, ashwagandha e vitamina B2 per supportare calma e benessere quotidiano: due confezioni a €49,99.',
@@ -369,7 +369,7 @@ export const ITALY_AFFILIATE_PRODUCTS_BATCH_4: Product[] = [
     shortDescription:
       'Soothing herbal digestive supplement combining marshmallow root (altea), mallow leaf (malva), and aloe gel — Italian 2-for-1 promo at €49.99.',
     description:
-      'GastroRef Stop è un integratore alimentare studiato per accompagnare il comfort gastrico e la regolarità digestiva dopo i pasti attraverso estratti vegetali ad azione emolliente e lenitiva.\n\nLa formulazione abbina estratto di radice di Altea, foglie di Malva e gel di Aloe vera, piante tradizionalmente impiegate per favorire la funzionalità delle mucose dell’apparato digerente. L’offerta italiana 2×1 propone due barattoli a €49,99.',
+      'Tornare a godersi i pasti e le cene in compagnia senza quella fastidiosa sensazione di bruciore o pesantezza post-prandiale migliora sensibilmente la qualità della giornata. GastroRef Stop è un integratore alimentare formulato appositamente per accompagnare il fisiologico benessere gastrico e favorire una digestione più confortevole e regolare attraverso estratti vegetali ad azione emolliente.\n\nLa sua formula associa estratto di radice di Altea, foglie di Malva e gel di Aloe vera, ingredienti tradizionalmente selezionati per lenire e proteggere la funzionalità delle mucose dell’apparato digerente. Con l’offerta italiana 2×1 ricevi due barattoli completi a €49,99 (-50%), con la comodità del pagamento alla consegna e dell’assistenza dedicata.',
     editorialSections: {
       shortSummary:
         'Integratore in compresse a base di radice di altea, foglie di malva e gel di aloe vera per il benessere digestivo quotidiano: 2 barattoli a €49,99.',
@@ -478,7 +478,7 @@ export const ITALY_AFFILIATE_PRODUCTS_BATCH_4: Product[] = [
     shortDescription:
       '20–30 minute home spa cosmetic leg wraps infused with Himalayan pink salt minerals and horse chestnut escin — 2-for-1 Italian promo at €54.99.',
     description:
-      'Saldetox Himalaya è un trattamento cosmetico domiciliare in bende imbibite studiato per offrire un rituale drenante e rinfrescante alle gambe dalle caviglie alle cosce.\n\nLa formulazione associa cristalli di Sale Rosa dell’Himalaya ricchi di oligoelementi ad Escina estratta da ippocastano, ingrediente apprezzato nella cosmesi corpo per donare leggerezza cutanea e tonicità. L’offerta italiana 2×1 include due confezioni a €54,99.',
+      'Concedersi un trattamento corpo professionale di tipo spa senza uscire di casa è uno dei modi più efficaci per ritrovare gambe più leggere, sgonfie e toniche alla fine di una settimana impegnativa. Saldetox Himalaya propone un rituale domiciliare pratico in bende cosmetiche pronte all’uso, studiate per avvolgere l’arto dalla caviglia fino alla coscia in soli 20–30 minuti di posa.\n\nLa lozione imbibente associa cristalli di Sale Rosa dell’Himalaya ricchi di minerali ed Escina da ippocastano, ingrediente molto apprezzato nella cosmesi drenante per donare freschezza, comfort superficiale e un aspetto cutaneo più compatto. La promozione italiana 2×1 include due confezioni complete al prezzo speciale di €54,99.',
     editorialSections: {
       shortSummary:
         'Trattamento in bende imbibite al Sale Rosa dell’Himalaya ed Escina per gambe leggere e toniche, in offerta 2×1 a €54,99.',
@@ -594,7 +594,7 @@ export const ITALY_AFFILIATE_PRODUCTS_BATCH_4: Product[] = [
     shortDescription:
       'Botanical cosmetic leg wraps enriched with antioxidant green tea extract and pineapple bromelain for a 20–30 minute soothing wrap — 2-for-1 at €54.99.',
     description:
-      'Slim Legs Bendaggi propone un trattamento cosmetico in bende monouso pensato per la cura estetica di caviglie, polpacci e cosce comodamente a casa.\n\nLa lozione imbibente combina estratti di Tè Verde ricchi di polifenoli ed enzima Bromelina da Ananas per favorire una pelle più tonica, levigata e fresca al termine dei 20–30 minuti di posa. L’offerta italiana 2×1 include due confezioni a €54,99.',
+      'Ritenzione idrica e sensazione di pesantezza sugli arti inferiori si combattono al meglio combinando movimento costante e rituali cosmetici mirati. Slim Legs Bendaggi porta a casa tua la praticità dei bendaggi estetici imbibiti monouso con buste dotate di invito allo strappo, studiate per un’applicazione rapida dalla caviglia fino alla coscia con soli 20–30 minuti di posa.\n\nLa formulazione cosmetica abbina estratto di Tè Verde ricco di polifenoli antiossidanti e Bromelina naturale da Ananas, due attivi botanici scelti per favorire la sensazione di leggerezza e lasciare la pelle delle gambe visibilmente più tonica, fresca e levigata. Con l’offerta italiana 2×1 ottieni due confezioni complete al prezzo di una a €54,99.',
     editorialSections: {
       shortSummary:
         'Bende cosmetiche gambe con Tè Verde e Bromelina di Ananas da applicare dalla caviglia alla coscia per 20–30 minuti: 2 confezioni a €54,99.',
@@ -710,7 +710,7 @@ export const ITALY_AFFILIATE_PRODUCTS_BATCH_4: Product[] = [
     shortDescription:
       'Smoothing daily facial cream formulated with hyaluronic acid and rich shea butter to hydrate and soften fine lines — 2-for-1 Italian promo at €49.99 (-50%).',
     description:
-      'Fast Lifting è una crema viso cosmetica quotidiana sviluppata per migliorare idratazione, morbidezza ed elasticità dell’incarnato nelle zone più soggette ai segni d’espressione.\n\nLa formulazione abbina Acido Ialuronico ad azione umettante e rimpolpante cosmetica con Burro di Karitè nutriente. Proposta in Italia con promozione 2×1 a €49,99 per due vasetti e pagamento alla consegna.',
+      'Quando la pelle del viso perde tono ed elasticità con il passare degli anni o a causa di esposizioni e stress quotidiano, scegliere una crema ricca ma equilibrata fa subito la differenza allo specchio. Fast Lifting è una crema viso cosmetica ad uso quotidiano formulata per idratare intensamente l’epidermide, attenuare la secchezza e donare al volto un aspetto più disteso, luminoso e uniforme.\n\nLa composizione unisce Acido Ialuronico ad azione umettante e rimpolpante cosmetica con Burro di Karitè nutriente ed emolliente, creando una texture vellutata ideale sia al mattino sia alla sera. L’offerta italiana 2×1 raddoppia la convenienza con due vasetti completi a €49,99 (-50%) e pagamento diretto alla consegna.',
     editorialSections: {
       shortSummary:
         'Crema viso levigante con Acido Ialuronico e Burro di Karitè per idratazione ed elasticità quotidiana: 2 vasetti a €49,99 (-50%).',
@@ -819,7 +819,7 @@ export const ITALY_AFFILIATE_PRODUCTS_BATCH_4: Product[] = [
     shortDescription:
       'Daily nourishing facial cream pairing hyaluronic acid hydration with soothing shea butter — Italian 2-for-1 promo at €49.99 (-50%) with cash on delivery.',
     description:
-      'Age Restart è una crema viso cosmetica ad azione idratante e nutriente pensata per proteggere l’elasticità cutanea e contrastare la secchezza del viso e del collo.\n\nLa formula associa Acido Ialuronico per trattenere l’idratazione superficiale e Burro di Karitè emolliente per lasciare la pelle vellutata e luminosa. La promozione italiana 2×1 offre due confezioni a €49,99 (-50%).',
+      'Prendersi cura del viso e del collo ogni giorno aiuta a contrastare la perdita di idratazione e a preservare più a lungo la naturale compattezza della pelle. Age Restart è una crema viso cosmetica nutriente pensata per accompagnare la routine giorno e notte di pelli mature, secche o segnate dal tempo che desiderano ritrovare comfort e setosità.\n\nLa formula associa Acido Ialuronico — fondamentale per trattenere l’acqua nei tessuti superficiali — e Burro di Karitè emolliente per lasciare la cute più morbida, elastica e visibilmente levigata. Grazie alla promozione italiana 2×1 puoi ordinare due vasetti a €49,99 anziché €99,98 (-50%), beneficiando della comodità del pagamento alla consegna.',
     editorialSections: {
       shortSummary:
         'Crema viso nutriente Age Restart con Acido Ialuronico e Burro di Karitè in promozione 2×1 a €49,99 (-50%).',
@@ -928,7 +928,7 @@ export const ITALY_AFFILIATE_PRODUCTS_BATCH_4: Product[] = [
     shortDescription:
       'Preservative-free freeze-dried peel-off facial mask formulated with hyaluronic acid and marine alginates for a 20-minute hydrating ritual — 2-for-1 at €49.99 (-49%).',
     description:
-      'Joven MASK è una maschera viso cosmetica peel-off formulata in polvere liofilizzata priva di conservanti da preparare al momento per preservare la freschezza degli attivi.\n\nLa composizione unisce Acido Ialuronico idratante ed Alginati estratti da alghe marine ricchi di polisaccaridi, formando dopo circa 20 minuti una pellicola morbida rimovibile che lascia la pelle più distesa e luminosa. In offerta italiana 2×1 a €49,99 invece di €98,00 (-49%).',
+      'Ottenere una maschera viso fresca al momento, priva di conservanti aggiunti e ricca di attivi integri, trasforma la cura settimanale del viso in un trattamento da istituto di bellezza. Joven MASK nasce con una formula liofilizzata innovativa pensata proprio per mantenere intatte le proprietà idratanti fino all’istante della preparazione domestica, formando in soli 20 minuti una pellicola peel-off facile da rimuovere.\n\nLa composizione abbina Acido Ialuronico umettante ad Alginati estratti da alghe marine ricchi di vitamine e polisaccaridi, contribuendo a distendere i tratti e donare all’incarnato un aspetto più sodo, idratato e luminoso. L’offerta italiana Limited Edition 2×1 propone due confezioni a €49,99 anziché €98,00 (-49%).',
     editorialSections: {
       shortSummary:
         'Maschera viso peel-off liofilizzata senza conservanti con Acido Ialuronico e Alginati marini: due confezioni (2×1) a €49,99 anziché €98,00 (-49%).',
@@ -1044,7 +1044,7 @@ export const ITALY_AFFILIATE_PRODUCTS_BATCH_4: Product[] = [
     shortDescription:
       'Fast-absorbing daily antiperspirant deodorant spray combining thyme extract, moisturizing vitamin E, and aluminum salts to help prevent stains and odors — 2-for-1 at €49.99.',
     description:
-      'SudoStop 24 è uno spray deodorante antitraspirante pensato per offrire freschezza quotidiana prolungata e controllo della sudorazione senza lasciare aloni sui tessuti.\n\nLa formulazione abbina sali di alluminio ad azione antitraspirante con estratto di Timo purificante e Vitamina E emolliente per rispettare l’idratazione della pelle. Proposto in Italia in offerta 2×1 a €49,99 per due flaconi con pagamento alla consegna.',
+      'Affrontare lunghe giornate di lavoro, spostamenti o appuntamenti con la certezza di rimanere sempre freschi e asciutti elimina un disagio quotidiano molto comune. SudoStop 24 è uno spray deodorante antitraspirante studiato per garantire un controllo efficace della sudorazione e dei cattivi odori, con una formula leggera a rapido assorbimento che non lascia antiestetici aloni sui vestiti.\n\nLa sua composizione unisce sali di alluminio ad azione antitraspirante, estratto di Timo purificante e Vitamina E idratante per proteggere la pelle lasciandola morbida e senza irritazioni. Grazie alla promozione italiana 2×1 ottieni due flaconi completi a €49,99 (-50%), pagando comodamente anche alla consegna.',
     editorialSections: {
       shortSummary:
         'Spray deodorante antitraspirante ad assorbimento rapido con timo, vitamina E e sali di alluminio: due flaconi (2×1) a €49,99.',
@@ -1153,7 +1153,7 @@ export const ITALY_AFFILIATE_PRODUCTS_BATCH_4: Product[] = [
     shortDescription:
       'Once-daily oral beauty supplement formulated with hydrolyzed marine fish collagen peptides to support skin hydration and elasticity — 2-for-1 Italian promo at €49.99.',
     description:
-      'Peptit Age è un integratore alimentare in compresse pensato per integrare la routine di cura della pelle dall’interno con peptidi di collagene altamente biodisponibili.\n\nFormulato con collagene di pesce idrolizzato e nutrienti di supporto, si assume comodamente una volta al giorno prima di colazione. L’offerta italiana 2×1 prevede due confezioni a €49,99 (-50%) con pagamento alla consegna.',
+      'Quando creme e sieri agiscono dall’esterno, nutrire la pelle anche dall’interno aiuta a completare la routine di bellezza con un approccio quotidiano semplice e costante. Peptit Age è un integratore alimentare in compresse studiato per fornire peptidi di collagene con un gesto facilissimo: basta 1 sola compressa al giorno, preferibilmente prima di colazione con un sorso d’acqua.\n\nFormulato con collagene di pesce idrolizzato ad alta biodisponibilità e nutrienti di supporto, contribuisce ad accompagnare idratazione, tono ed elasticità cutanea nel tempo. La promozione italiana 2×1 raddoppia la scorta includendo due barattoli completi al prezzo di €49,99 (-50%) con pagamento direttamente alla consegna.',
     editorialSections: {
       shortSummary:
         'Integratore in compresse con collagene di pesce idrolizzato (1 compressa al giorno prima di colazione) in promozione 2×1 a €49,99.',
@@ -1262,7 +1262,7 @@ export const ITALY_AFFILIATE_PRODUCTS_BATCH_4: Product[] = [
     shortDescription:
       'Daily dietary supplement in tablet form (30 tablets per pack) crafted with botanical extracts to complement balanced eating and energy routines — 1+1 Free Italian offer at €49.99.',
     description:
-      'Six Slim è un integratore alimentare in compresse (30 compresse per confezione) pensato per accompagnare un regime alimentare controllato e uno stile di vita attivo.\n\nFormulato con estratti naturali selezionati per sostenere il metabolismo energetico quotidiano e il benessere generale, è disponibile in Italia con formula promozionale 1+1 Gratis (due confezioni a €49,99, pari a 60 compresse totali) e pagamento alla consegna.',
+      'Seguire un percorso di rimessa in forma richiede equilibrio tra alimentazione varia, movimento e costanza giorno dopo giorno, soprattutto quando stanchezza o fame nervosa rischiano di rallentare i progressi. Six Slim è un integratore alimentare pratico in compresse (30 compresse per confezione) studiato per accompagnare il metabolismo energetico e la vitalità quotidiana all’interno di uno stile di vita sano.\n\nLa sua formula a base di estratti naturali selezionati si integra facilmente prima dei pasti senza preparazioni complesse, aiutandoti a restare costante nella tua routine. Uno dei vantaggi principali dell’offerta italiana è la formula 1+1 Gratis: due barattoli completi (60 compresse totali) a €49,99 (-50%) con pagamento alla consegna.',
     editorialSections: {
       shortSummary:
         'Integratore in compresse (30 per barattolo) per accompagnare metabolismo, energia e regime ipocalorico equilibrato: formula 1+1 Gratis a €49,99.',
