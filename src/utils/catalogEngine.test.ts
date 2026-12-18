@@ -121,8 +121,8 @@ test('buildProductJsonLd omits AggregateRating and Review when not verified on p
   assert.ok('review' in withJson.productSchema);
 });
 
-test('all 36 live Italian affiliate listings preserve exact links, unique slugs, multi-image galleries, and pass compliance', () => {
-  assert.equal(ITALY_AFFILIATE_PRODUCTS.length, 36);
+test('all 48 live Italian affiliate listings preserve exact links, unique slugs, multi-image galleries, and pass compliance', () => {
+  assert.equal(ITALY_AFFILIATE_PRODUCTS.length, 48);
   const slugs = new Set<string>();
   const urls = new Set<string>();
 
@@ -180,7 +180,7 @@ test('buildSitemapXml, buildRssXml, and buildRobotsTxt generate valid XML and co
 });
 
 test('every product across the entire catalog includes a bespoke editorial image asset', () => {
-  assert.equal(DEMO_PRODUCTS.length, 48);
+  assert.equal(DEMO_PRODUCTS.length, 60);
   for (const product of DEMO_PRODUCTS) {
     assert.ok(
       product.images.some((img) => img.url.startsWith('/src/assets/images/')),
