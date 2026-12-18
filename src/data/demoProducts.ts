@@ -914,6 +914,13 @@ export const DEMO_PRODUCTS: Product[] = [
     },
     images: [
       {
+        url: '/src/assets/images/garden_pruning_terrace_shears_1797582754538.jpg',
+        alt: 'Forged carbon steel bypass pruning shears with oiled ash handles on a sunlit botanical garden bench',
+        width: 1200,
+        height: 896,
+        source: 'Shop the World Editorial Studio',
+      },
+      {
         url: 'preset://garden-shears',
         alt: 'Studio line illustration of forged carbon steel bypass pruning shears',
         width: 1200,
@@ -1083,6 +1090,13 @@ export const DEMO_PRODUCTS: Product[] = [
       'Recommended Pet Weight': 'Up to 22 kg',
     },
     images: [
+      {
+        url: '/src/assets/images/cotton_canvas_pet_bed_living_1797582754826.jpg',
+        alt: 'Slate-grey removable cotton canvas pet cushion bed in a sunlit oak living room',
+        width: 1200,
+        height: 896,
+        source: 'Shop the World Editorial Studio',
+      },
       {
         url: 'preset://pet-bed',
         alt: 'Minimal studio graphic of a washable slate-grey cotton canvas pet cushion',

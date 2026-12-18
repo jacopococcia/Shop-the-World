@@ -178,3 +178,13 @@ test('buildSitemapXml, buildRssXml, and buildRobotsTxt generate valid XML and co
   const publishedCount = DEMO_PRODUCTS.filter((p) => p.status === 'published').length;
   assert.equal(itemCount, publishedCount);
 });
+
+test('every product across the entire catalog includes a bespoke editorial image asset', () => {
+  assert.equal(DEMO_PRODUCTS.length, 41);
+  for (const product of DEMO_PRODUCTS) {
+    assert.ok(
+      product.images.some((img) => img.url.startsWith('/src/assets/images/')),
+      `Missing bespoke editorial image on ${product.id}`
+    );
+  }
+});
