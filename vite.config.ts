@@ -11,6 +11,8 @@ import {
   buildRobotsTxt,
   buildRssXml,
   buildSitemapXml,
+  buildStaticRouteEntries,
+  injectRouteMeta,
 } from './src/utils/seoFeeds.ts';
 
 export default defineConfig(() => {
@@ -63,6 +65,42 @@ export default defineConfig(() => {
               JSON.stringify(buildProductsJsonFeed(DEMO_PRODUCTS, siteOrigin), null, 2),
               'utf8'
             );
+
+            // Emit per-route static HTML files (e.g. dist/shop.html, dist/product/<slug>.html)
+            // so GitHub Pages responds with direct HTTP 200 OK (no 404, no 301 trailing-slash redirect).
+            const indexPath = path.join(distDir, 'index.html');
+            if (fs.existsSync(indexPath)) {
+              const baseHtml = fs.readFileSync(indexPath, 'utf8');
+              const rootHtml = injectRouteMeta(
+                baseHtml,
+                {
+                  routePath: '/',
+                  title: 'Shop the World – Curated Retail Offers Across Europe',
+                  description:
+                    'Discover carefully selected retail products and transparent offers from external merchants across 19 European markets on Shop the World.',
+                },
+                siteOrigin
+              );
+              fs.writeFileSync(indexPath, rootHtml, 'utf8');
+              const notFoundHtml = baseHtml.replace(
+                /<\/head>/i,
+                '    <meta name="robots" content="noindex, nofollow" />\n  </head>'
+              );
+              fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
+
+              const routes = buildStaticRouteEntries(
+                DEFAULT_COUNTRIES,
+                DEFAULT_CATEGORIES,
+                DEMO_PRODUCTS,
+                siteOrigin
+              );
+              for (const route of routes) {
+                const rel = route.routePath.replace(/^\/+/, '');
+                const outFile = path.join(distDir, `${rel}.html`);
+                fs.mkdirSync(path.dirname(outFile), {recursive: true});
+                fs.writeFileSync(outFile, injectRouteMeta(baseHtml, route, siteOrigin), 'utf8');
+              }
+            }
           }
         },
       },

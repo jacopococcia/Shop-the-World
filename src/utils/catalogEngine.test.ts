@@ -15,7 +15,13 @@ import {
 } from './catalogEngine';
 import { DEFAULT_CATEGORIES } from '../data/categories';
 import { DEFAULT_COUNTRIES } from '../data/countries';
-import { buildRobotsTxt, buildRssXml, buildSitemapXml } from './seoFeeds';
+import {
+  buildRobotsTxt,
+  buildRssXml,
+  buildSitemapXml,
+  buildStaticRouteEntries,
+  injectRouteMeta,
+} from './seoFeeds';
 
 test('formatOriginalPrice formats European currencies cleanly and handles null price', () => {
   assert.equal(formatOriginalPrice(null, 'RON'), 'Price unavailable');
@@ -188,3 +194,36 @@ test('every product across the entire catalog includes a bespoke editorial image
     );
   }
 });
+
+test('buildStaticRouteEntries and injectRouteMeta cover all sitemap routes and escape metadata cleanly', () => {
+  const origin = 'https://shoptheworld.eu';
+  const routes = buildStaticRouteEntries(DEFAULT_COUNTRIES, DEFAULT_CATEGORIES, DEMO_PRODUCTS, origin);
+  const routeSet = new Set(routes.map((r) => r.routePath));
+
+  assert.ok(routeSet.has('/shop'));
+  assert.ok(routeSet.has('/country/italy'));
+  assert.ok(routeSet.has('/category/beauty-personal-care'));
+  assert.ok(routeSet.has('/product/mentalip-alito-spray-orale-tea-tree-menta-eucalipto-limone-2x1-italia'));
+  assert.ok(routeSet.has('/admin'));
+  assert.ok(routeSet.has('/search'));
+  assert.equal(routes.length, 10 + DEFAULT_COUNTRIES.filter((c) => c.isActive).length + DEFAULT_CATEGORIES.filter((c) => c.isVisible).length + DEMO_PRODUCTS.filter((p) => p.status === 'published').length);
+
+  const baseHtml = `<!doctype html><html><head><title>Base</title><meta name="description" content="Base" /><meta property="og:title" content="Base" /><meta property="og:description" content="Base" /><meta name="twitter:title" content="Base" /><meta name="twitter:description" content="Base" /></head><body></body></html>`;
+  const injected = injectRouteMeta(
+    baseHtml,
+    {
+      routePath: '/product/test-item',
+      title: 'Test & "Item" <1>',
+      description: 'Desc & more',
+      ogImage: 'https://shoptheworld.eu/src/assets/images/test.jpg',
+    },
+    origin
+  );
+  assert.ok(injected.includes('<title>Test &amp; &quot;Item&quot; &lt;1&gt;</title>'));
+  assert.ok(injected.includes('<link rel="canonical" href="https://shoptheworld.eu/product/test-item" />'));
+  assert.ok(injected.includes('<meta property="og:image" content="https://shoptheworld.eu/src/assets/images/test.jpg" />'));
+
+  const adminHtml = injectRouteMeta(baseHtml, routes.find((r) => r.routePath === '/admin')!, origin);
+  assert.ok(adminHtml.includes('<meta name="robots" content="noindex, nofollow" />'));
+});
+

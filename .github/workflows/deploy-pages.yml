@@ -43,7 +43,9 @@ jobs:
           else
             VITE_BASE_PATH="${BASE_PATH%/}/" npm run build
           fi
-          cp dist/index.html dist/404.html
+          if [ ! -f dist/404.html ]; then
+            cp dist/index.html dist/404.html
+          fi
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
